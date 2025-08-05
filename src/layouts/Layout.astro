@@ -1,22 +1,105 @@
+---
+// Import Tailwind CSS and components
+import '../styles/global.css';
+import ThemeToggle from '../components/ThemeToggle.astro';
+import SearchBar from '../components/SearchBar.astro';
+
+interface Props {
+	title?: string;
+	description?: string;
+}
+
+const { 
+	title = 'Minimalist Blog with Astro & Sanity', 
+	description = 'A modern minimalist blog built with Astro and Sanity CMS'
+} = Astro.props;
+---
+
 <!doctype html>
-<html lang="en">
+<html lang="en" class="">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
+		<meta name="description" content={description} />
+		<title>{title}</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 	</head>
-	<body>
-		<slot />
-	</body>
-</html>
+	<body class="min-h-screen bg-gray-50 dark:bg-gray-900">
+		<header class="bg-white dark:bg-gray-800 shadow-sm relative">
+			<div class="container mx-auto px-4 py-4 flex justify-between items-center">
+				<a href="/" class="text-xl font-bold text-gray-900 dark:text-white">Minimalist Blog</a>
+				
+				<div class="flex items-center space-x-6">
+					<SearchBar class="hidden md:block" />
+					
+					<nav class="hidden md:block">
+						<ul class="flex space-x-6">
+							<li><a href="/" class="text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white">Home</a></li>
+							<li><a href="/blog" class="text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white">Blog</a></li>
+							<li><a href="/inspiration" class="text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white">Inspiration</a></li>
+						</ul>
+					</nav>
+					
+					<button id="mobile-menu-button" aria-label="Toggle mobile menu" class="md:hidden text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white">
+						<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+						</svg>
+					</button>
+					
+					<ThemeToggle />
+				</div>
+			</div>
+			
+			<!-- Mobile menu, hidden by default -->
+			<div id="mobile-menu" class="md:hidden hidden bg-white dark:bg-gray-800 border-t border-gray-100 dark:border-gray-700 absolute w-full z-10 shadow-md">
+				<div class="container mx-auto px-4 py-3">
+					<nav>
+						<ul class="space-y-3">
+							<li><a href="/" class="block py-2 text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white">Home</a></li>
+							<li><a href="/blog" class="block py-2 text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white">Blog</a></li>
+							<li><a href="/inspiration" class="block py-2 text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white">Inspiration</a></li>
+						</ul>
+					</nav>
+					<div class="mt-4 pt-3 border-t border-gray-100 dark:border-gray-700">
+						<SearchBar />
+					</div>
+				</div>
+			</div>
+		</header>
 
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>
+		<slot />
+
+		<footer class="bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 mt-12">
+			<div class="container mx-auto px-4 py-8">
+				<div class="text-center text-gray-500 dark:text-gray-400 text-sm">
+					<p>&copy; {new Date().getFullYear()} Minimalist Blog. All rights reserved.</p>
+				</div>
+			</div>
+		</footer>
+	<script>
+		// Mobile menu toggle functionality
+		const mobileMenuButton = document.getElementById('mobile-menu-button');
+		const mobileMenu = document.getElementById('mobile-menu');
+
+		if (mobileMenuButton && mobileMenu) {
+			mobileMenuButton.addEventListener('click', () => {
+				mobileMenu.classList.toggle('hidden');
+			});
+
+			// Close mobile menu when clicking outside
+			document.addEventListener('click', (event) => {
+				const isClickInsideMenu = mobileMenu.contains(event.target);
+				const isClickOnButton = mobileMenuButton.contains(event.target);
+
+				if (!isClickInsideMenu && !isClickOnButton && !mobileMenu.classList.contains('hidden')) {
+					mobileMenu.classList.add('hidden');
+				}
+			});
+		}
+	</script>
+</body>
+</html>

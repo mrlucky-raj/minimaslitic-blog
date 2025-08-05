@@ -1,0 +1,99 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+// Page metadata
+const title = 'Inspiration | Minimalist Blog';
+const description = 'Find inspiration for your next creative project';
+
+// Sample inspiration categories
+const categories = [
+  {
+    title: 'Design',
+    description: 'Beautiful design inspiration for your next project',
+    image: '/placeholder.jpg',
+  },
+  {
+    title: 'Photography',
+    description: 'Stunning photography to inspire your visual storytelling',
+    image: '/placeholder.jpg',
+  },
+  {
+    title: 'Typography',
+    description: 'Creative typography and font pairings',
+    image: '/placeholder.jpg',
+  },
+  {
+    title: 'Color Palettes',
+    description: 'Beautiful color combinations for your designs',
+    image: '/placeholder.jpg',
+  },
+];
+---
+
+<Layout title={title} description={description}>
+  <main class="container mx-auto px-4 py-12">
+    <header class="mb-12 text-center">
+      <h1 class="text-4xl font-bold mb-4 dark:text-white">Inspiration</h1>
+      <p class="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+        Discover creative ideas and inspiration for your next project.
+      </p>
+    </header>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+      {categories.map((category) => (
+        <div class="bg-white dark:bg-gray-800 rounded-lg overflow-hidden shadow-md transition-transform hover:transform hover:scale-105 border border-gray-100 dark:border-gray-700">
+          <img 
+            src={category.image} 
+            alt={category.title} 
+            class="w-full h-48 object-cover"
+          />
+          <div class="p-6">
+            <h2 class="text-2xl font-bold mb-2 dark:text-white">{category.title}</h2>
+            <p class="text-gray-600 dark:text-gray-300">{category.description}</p>
+            <a 
+              href="#" 
+              class="inline-block mt-4 text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300 font-medium"
+            >
+              Explore {category.title} →
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <section class="bg-gray-50 dark:bg-gray-800 rounded-lg p-8 mb-12">
+      <h2 class="text-3xl font-bold mb-6 text-center dark:text-white">Daily Inspiration</h2>
+      <div class="aspect-w-16 aspect-h-9 rounded-lg overflow-hidden shadow-lg">
+        <img 
+          src="/placeholder.jpg" 
+          alt="Daily Inspiration" 
+          class="w-full h-full object-cover"
+        />
+      </div>
+      <div class="mt-6 text-center">
+        <h3 class="text-xl font-semibold mb-2 dark:text-white">Featured Project</h3>
+        <p class="text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
+          A stunning example of minimalist design principles applied to create a functional and beautiful space.
+        </p>
+      </div>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  /* Add any page-specific styles here */
+  .aspect-w-16 {
+    position: relative;
+    padding-bottom: 56.25%;
+  }
+  
+  .aspect-h-9 {
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+  }
+</style>

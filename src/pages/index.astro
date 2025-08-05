@@ -1,11 +1,96 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
+import BlogPost from '../components/BlogPost.astro';
+import { getAllPosts } from '../lib/sanity';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+// Fetch the latest 3 blog posts
+const latestPosts = await getAllPosts().then(posts => posts.slice(0, 3));
+
+// Page metadata
+const title = 'Minimalist Blog with Astro & Sanity';
+const description = 'A modern minimalist blog built with Astro and Sanity CMS';
 ---
 
-<Layout>
-	<Welcome />
+<Layout title={title} description={description}>
+	<main>
+		<!-- Hero Section -->
+		<section class="bg-white dark:bg-gray-800 py-20">
+			<div class="container mx-auto px-4 text-center">
+				<h1 class="text-5xl font-bold mb-6 dark:text-white">Minimalist Blog</h1>
+				<p class="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto mb-10">
+					A clean, modern blog built with Astro and powered by Sanity CMS.
+				</p>
+				<a href="/blog" class="btn btn-primary px-6 py-3">
+					Explore Blog
+				</a>
+			</div>
+		</section>
+
+		<!-- Latest Posts Section -->
+		<section class="py-16 bg-gray-50 dark:bg-gray-900">
+			<div class="container mx-auto px-4">
+				<h2 class="text-3xl font-bold mb-12 text-center dark:text-white">Latest Posts</h2>
+				
+				{latestPosts.length === 0 ? (
+					<div class="text-center py-12">
+						<p class="text-gray-600 dark:text-gray-400">No posts found. Check back soon for new content!</p>
+						<p class="mt-4 text-sm text-gray-500 dark:text-gray-500">
+							To get started, set up your Sanity project and add some blog posts.
+						</p>
+					</div>
+				) : (
+					<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+						{latestPosts.map((post) => (
+							<BlogPost post={post} />
+						))}
+					</div>
+				)}
+
+				<div class="text-center mt-12">
+					<a href="/blog" class="btn btn-secondary px-6 py-3">
+						View All Posts
+					</a>
+				</div>
+			</div>
+		</section>
+
+		<!-- Features Section -->
+		<section class="py-16 bg-white dark:bg-gray-800">
+			<div class="container mx-auto px-4">
+				<h2 class="text-3xl font-bold mb-12 text-center dark:text-white">Blog Features</h2>
+				
+				<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+					<div class="text-center p-6">
+						<div class="bg-indigo-100 dark:bg-indigo-900 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+							<svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-indigo-600 dark:text-indigo-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+							</svg>
+						</div>
+						<h3 class="text-xl font-semibold mb-2 dark:text-white">Minimalist Design</h3>
+						<p class="text-gray-600 dark:text-gray-300">Clean, modern design that puts your content first.</p>
+					</div>
+
+					<div class="text-center p-6">
+						<div class="bg-indigo-100 dark:bg-indigo-900 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+							<svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-indigo-600 dark:text-indigo-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+							</svg>
+						</div>
+						<h3 class="text-xl font-semibold mb-2 dark:text-white">Sanity CMS</h3>
+						<p class="text-gray-600 dark:text-gray-300">Powerful content management with a flexible editing experience.</p>
+					</div>
+
+					<div class="text-center p-6">
+						<div class="bg-indigo-100 dark:bg-indigo-900 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+							<svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-indigo-600 dark:text-indigo-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+							</svg>
+						</div>
+						<h3 class="text-xl font-semibold mb-2 dark:text-white">Blazing Fast</h3>
+						<p class="text-gray-600 dark:text-gray-300">Built with Astro for optimal performance and speed.</p>
+					</div>
+				</div>
+			</div>
+		</section>
+	</main>
 </Layout>

@@ -1,0 +1,64 @@
+---
+import Layout from '../layouts/Layout.astro';
+import BlogPost from '../components/BlogPost.astro';
+import { getAllPosts } from '../lib/sanity';
+
+// Get search query from URL
+const query = Astro.url.searchParams.get('q') || '';
+
+// Fetch all posts
+const allPosts = await getAllPosts();
+
+// Filter posts based on search query
+const filteredPosts = query
+  ? allPosts.filter(post => {
+      const searchContent = [
+        post.title,
+        post.excerpt,
+        post.body,
+        ...(post.categories || []),
+        post.author
+      ].filter(Boolean).join(' ').toLowerCase();
+      
+      return searchContent.includes(query.toLowerCase());
+    })
+  : [];
+
+// Page metadata
+const title = query ? `Search results for "${query}" | Minimalist Blog` : 'Search | Minimalist Blog';
+const description = query ? `Search results for "${query}" on our minimalist blog` : 'Search our blog for articles and insights';
+---
+
+<Layout title={title} description={description}>
+  <main class="container mx-auto px-4 py-12">
+    <header class="mb-12 text-center">
+      <h1 class="text-4xl font-bold mb-4">Search Results</h1>
+      {query ? (
+        <p class="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+          {filteredPosts.length} {filteredPosts.length === 1 ? 'result' : 'results'} for "{query}"
+        </p>
+      ) : (
+        <p class="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+          Enter a search term to find posts
+        </p>
+      )}
+    </header>
+
+    {query && filteredPosts.length === 0 ? (
+      <div class="text-center py-12">
+        <p class="text-gray-600 dark:text-gray-400">No posts found matching your search term.</p>
+        <div class="mt-8">
+          <a href="/blog" class="btn btn-secondary px-6 py-3">
+            Browse All Posts
+          </a>
+        </div>
+      </div>
+    ) : query ? (
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {filteredPosts.map((post) => (
+          <BlogPost post={post} />
+        ))}
+      </div>
+    ) : null}
+  </main>
+</Layout>

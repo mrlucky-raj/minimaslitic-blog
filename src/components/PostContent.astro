@@ -1,0 +1,64 @@
+---
+// PostContent.astro - Component for rendering Sanity's Portable Text content
+// Note: In a complete implementation, you would use @portabletext/react or a custom renderer
+
+interface Props {
+  content: any; // Portable Text content from Sanity
+}
+
+const { content } = Astro.props;
+
+// This is a simplified placeholder implementation
+// In a real project, you would use the @portabletext/react package
+// or create a more sophisticated custom renderer
+const renderPlaceholderContent = () => {
+  return `
+    <div class="prose-placeholder">
+      <p>This is a placeholder for the blog post content.</p>
+      <p>In a complete implementation, you would render the Portable Text content from Sanity here.</p>
+      <p>You can implement this using:</p>
+      <ul>
+        <li>The @portabletext/react package (for React-based rendering)</li>
+        <li>A custom Astro component that parses and renders Portable Text</li>
+      </ul>
+    </div>
+  `;
+};
+---
+
+<div class="prose prose-lg max-w-none dark:prose-invert">
+  {content ? (
+    <Fragment set:html={renderPlaceholderContent()} />
+  ) : (
+    <p>No content available.</p>
+  )}
+</div>
+
+<style>
+  .prose-placeholder {
+    padding: 1.5rem;
+    background-color: #f9fafb;
+    border-radius: 0.5rem;
+    border: 1px dashed #d1d5db;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+  
+  :global(.dark) .prose-placeholder {
+    background-color: #1f2937;
+    border-color: #4b5563;
+  }
+
+  .prose-placeholder p {
+    margin-bottom: 1rem;
+  }
+
+  .prose-placeholder ul {
+    list-style-type: disc;
+    padding-left: 1.5rem;
+    margin-top: 0.5rem;
+  }
+
+  .prose-placeholder li {
+    margin-bottom: 0.5rem;
+  }
+</style>
